@@ -981,3 +981,14 @@ html[data-theme=night] .areveal{background:linear-gradient(#2c3558,#241e38);bord
 @keyframes cntin{from{transform:translateY(-40px) scale(.4);opacity:0}to{transform:none;opacity:1}}
 @keyframes cntjump{50%{transform:translateY(-10px)}}
 @media (prefers-reduced-motion:reduce){.cntpup,.cntpup.cntjump{animation:none}}
+
+/* 🐶 Jump to the pups + ⬆ Games */
+.jumpbtn{display:inline-block;margin:2px auto 4px;padding:9px 18px;min-height:44px;border:2px solid #ffd0e0;border-radius:999px;background:#fff;color:#c2416f;font:inherit;font-weight:800;font-size:.95rem;cursor:pointer;box-shadow:0 3px 0 #ffd0e0;transition:transform .15s}
+.jumpbtn:hover{transform:translateY(-1px)}
+.jumpbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #ffd0e0}
+.jumpbtn:focus-visible,.upbtn:focus-visible{outline:3px solid #7a5cff;outline-offset:3px}
+.upbtn{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(76px,calc(env(safe-area-inset-bottom) + 64px));z-index:40;min-height:44px;padding:9px 16px;border:2px solid #fff;border-radius:999px;background:linear-gradient(135deg,#ff8fb8,#b58cff);color:#fff;font:inherit;font-weight:800;font-size:.95rem;cursor:pointer;box-shadow:0 6px 16px #c2416f40;animation:upPop .3s cubic-bezier(.3,1.5,.6,1)}
+.upbtn[hidden]{display:none}
+@keyframes upPop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.upbtn{animation:none}.jumpbtn{transition:none}}
+html[data-theme=night] .jumpbtn{background:#2b2240;color:#ffb3cf;border-color:#4a3a66;box-shadow:0 3px 0 #4a3a66}
