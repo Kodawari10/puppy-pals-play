@@ -463,6 +463,16 @@
     render(); sync();
   });
   var qt; $("q").addEventListener("input", function (e) { state.q = e.target.value; clearTimeout(qt); qt = setTimeout(function () { render(); sync(); }, 80); });
+  // Short search hint that fits on a phone, with a little rotating "try" word (only while the box is empty and not focused; still with reduced motion)
+  var TRY = ["Japan", "playful", "terrier", "Africa", "toy", "gentle"], tryI = 0;
+  function hint() { $("q").placeholder = "Search pups… try “" + TRY[tryI] + "”"; }
+  hint();
+  var calmHint = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!calmHint) setInterval(function () {
+    var q = $("q"); if (document.hidden || q.value || document.activeElement === q) return;
+    tryI = (tryI + 1) % TRY.length; hint();
+  }, 3500);
+  window.PP_HINT = { TRY: TRY, next: function () { tryI = (tryI + 1) % TRY.length; hint(); } };
   $("sort").addEventListener("change", function (e) { state.sort = e.target.value; render(); sync(); });
   function reset() { state.q = ""; state.sizes = []; state.groups = []; state.regions = []; state.fav = false; $("q").value = ""; render(); sync(); $("q").focus(); }
   $("reset").onclick = reset; $("reset2").onclick = reset;

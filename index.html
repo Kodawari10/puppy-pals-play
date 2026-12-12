@@ -43,7 +43,8 @@
     <label class="search">
       <span class="sr">Search breeds</span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
-      <input id="q" type="search" placeholder="Search name, origin, trait… (try “Japan”)" autocomplete="off">
+      <span class="sr" id="qhint">Search by name, country, size, group or trait</span>
+      <input id="q" type="search" placeholder="Search pups… try “Japan”" aria-describedby="qhint" autocomplete="off">
     </label>
     <button id="favonly" class="favonly" type="button" aria-pressed="false" title="Show only your favorite pups"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2.1 0 3.9 1.2 5.1 3 1.2-1.8 3-3 5.1-3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg><span>Favorites</span><span class="n" id="favn">0</span></button>
     <label class="sort"><span>Sort</span>
