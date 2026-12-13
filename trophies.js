@@ -12,6 +12,8 @@
   function known(id) { return B.some(function (b) { return b.id === id; }); }
   function uniqKnown(list) { return list.filter(function (id, i) { return list.indexOf(id) === i && known(id); }); }
   function countKeys(o, ok) { return Object.keys(o).filter(function (id) { return known(id) && ok(o[id]); }).length; }
+  // best stars from a game that saves { best: n } (junk or out-of-range values count as 0)
+  function best(k, max) { var n = Math.floor(Number(obj(k).best)); return n > 0 && n <= max ? n : 0; }
   var met = function () { return uniqKnown(arr("puppyPals.met")).length; };
   // each badge: have() returns current progress, goal is the target; btn is what to open to work on it
   var BADGES = [
@@ -32,7 +34,12 @@
     { id: "pairs", icon: "🧩", name: "Sharp memory", how: "Win Pup Pairs in 12 moves or fewer", goal: 1, btn: "pairsbtn",
       have: function () { var n = num("puppyPals.pairsBest"); return n > 0 && n <= 12 ? 1 : 0; } },
     { id: "catch", icon: "🦴", name: "Treat champ", how: "Score 20 in Treat Catch", goal: 20, btn: "catchbtn", have: function () { return Math.min(999, num("puppyPals.catchBest")); } },
-    { id: "bark", icon: "🎵", name: "Pup choir", how: "Reach round 5 in Bark Along", goal: 5, btn: "barkbtn", have: function () { return Math.min(999, num("puppyPals.barkBest")); } }
+    { id: "bark", icon: "🎵", name: "Pup choir", how: "Reach round 5 in Bark Along", goal: 5, btn: "barkbtn", have: function () { return Math.min(999, num("puppyPals.barkBest")); } },
+    { id: "globe", icon: "✈️", name: "Globetrotter", how: "Score 6 in Where's my home?", goal: 6, btn: "homebtn", have: function () { return Math.min(8, num("puppyPals.homeBest")); } },
+    { id: "counter", icon: "🔢", name: "Super counter", how: "Get all 6 stars in Count the Pups", goal: 6, btn: "countbtn", have: function () { return best("puppyPals.count", 6); } },
+    { id: "pattern", icon: "🔁", name: "Pattern pro", how: "Get 6 stars in Pup Patterns", goal: 6, btn: "patternbtn", have: function () { return best("puppyPals.pattern", 8); } },
+    { id: "vet", icon: "🩺", name: "Kind vet", how: "Help 10 pups at Pup Vet", goal: 10, btn: "vetbtn",
+      have: function () { var n = Math.floor(Number(obj("puppyPals.vet").helped)); return n > 0 ? Math.min(999, n) : 0; } }
   ];
   function status() {
     return BADGES.map(function (t) { var h = Math.min(t.goal, Math.max(0, +t.have() || 0)); return { t: t, have: h, done: h >= t.goal }; });
