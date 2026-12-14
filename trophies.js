@@ -38,6 +38,7 @@
     { id: "globe", icon: "✈️", name: "Globetrotter", how: "Score 6 in Where's my home?", goal: 6, btn: "homebtn", have: function () { return Math.min(8, num("puppyPals.homeBest")); } },
     { id: "counter", icon: "🔢", name: "Super counter", how: "Get all 6 stars in Count the Pups", goal: 6, btn: "countbtn", have: function () { return best("puppyPals.count", 6); } },
     { id: "pattern", icon: "🔁", name: "Pattern pro", how: "Get 6 stars in Pup Patterns", goal: 6, btn: "patternbtn", have: function () { return best("puppyPals.pattern", 8); } },
+    { id: "lineup", icon: "📏", name: "Size sorter", how: "Get 5 stars in Line Up", goal: 5, btn: "lineupbtn", have: function () { return best("puppyPals.lineup", 6); } },
     { id: "vet", icon: "🩺", name: "Kind vet", how: "Help 10 pups at Pup Vet", goal: 10, btn: "vetbtn",
       have: function () { var n = Math.floor(Number(obj("puppyPals.vet").helped)); return n > 0 ? Math.min(999, n) : 0; } }
   ];
