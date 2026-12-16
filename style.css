@@ -1116,3 +1116,13 @@ html[data-theme=night] .jumpbtn{background:#2b2240;color:#ffb3cf;border-color:#4
 [data-theme="night"] .spnote.spoops{color:#ff9fbf}
 @media (max-width:420px){.spopts{gap:8px}.spopt{flex-basis:96px;min-width:80px}.spart svg{max-height:150px}}
 @media (prefers-reduced-motion:reduce){.spart.spyay,.spopt.spno,.spopt.spright{animation:none}}
+/* ❓ group explainer in a pup's card */
+.grpbtn{font:inherit;font-weight:800;color:inherit;background:none;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:28px;text-align:left}
+.grpbtn:disabled{cursor:default}
+.grpq{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#ffd6e7;color:#c2417a;font-size:.75rem;font-weight:900;box-shadow:inset 0 -2px 0 #ffb3d1}
+.grpbtn[aria-expanded=true] .grpq{background:#c2417a;color:#fff;box-shadow:none}
+.grpnote{margin:-4px 0 12px;padding:9px 12px;border-radius:14px;background:#fff0f6;border:2px dashed #ffbcd8;font-weight:700;line-height:1.4;animation:grppop .25s ease-out}
+@keyframes grppop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.grpnote{animation:none}}
+html[data-theme=night] .grpnote{background:#2e2547;border-color:#6f5a9e}
+html[data-theme=night] .grpq{background:#4b3a74;color:#ffd6e7;box-shadow:none}

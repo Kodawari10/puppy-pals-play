@@ -108,11 +108,12 @@
     <p class="dorigin" id="dorigin"></p>
     <div class="tags" id="dtags"></div>
     <dl class="stats">
-      <div><dt>Group</dt><dd id="dgroup"></dd></div>
+      <div><dt>Group</dt><dd><button id="dgroup" class="grpbtn" type="button" aria-expanded="false" aria-controls="dgroupnote" title="What does this group mean?"></button></dd></div>
       <div><dt>Size</dt><dd id="dsize"></dd></div>
       <div><dt>Weight</dt><dd id="dweight"></dd></div>
       <div><dt>Lifespan</dt><dd id="dlife"></dd></div>
     </dl>
+    <p class="grpnote" id="dgroupnote" hidden></p>
     <p class="fact"><b>Fun fact:</b> <span id="dfact"></span></p>
     <p class="readrow"><button id="dread" class="readbtn" type="button" aria-pressed="false" title="Read aloud (R)">🗣️ Read aloud</button><span id="dreadlive" class="sr" aria-live="polite"></span></p>
     <section class="cousins" aria-labelledby="dcotitle"><h3 class="cotitle" id="dcotitle">👯 Pups like me</h3><div class="corow" id="dcorow"></div></section>

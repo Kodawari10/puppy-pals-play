@@ -530,12 +530,35 @@
   var reduced = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
   var EASE = "cubic-bezier(.2,.8,.2,1)";
   function cardArt(b) { var c = b && document.querySelector('.card[data-id="' + b.id + '"]'); return c ? c.querySelector(".art") : null; }
+  // ---------- ❓ What's a Herding dog? Tap the group in a pup's card for a short note on what those dogs were bred for ----------
+  var GROUP_NOTE = {
+    "Herding": "🐑 Herding dogs were bred to help farmers gather and move sheep and cattle.",
+    "Hound": "👃 Hounds were bred to help people hunt, following animals by their smell or by sight.",
+    "Non-Sporting": "🎨 Non-Sporting is a mixed group: very different dogs that don't fit in the other groups.",
+    "Sporting": "🦆 Sporting dogs were bred to help hunters find and fetch birds, on land and in water.",
+    "Terrier": "⛏️ Terriers were bred to chase and dig out small animals like rats, so many are brave and busy.",
+    "Toy": "🧸 Toy dogs are tiny pups bred mainly to be cuddly companions.",
+    "Working": "💪 Working dogs were bred for jobs like guarding, pulling sleds and carts, and rescuing people."
+  };
+  window.PUPPY_GROUP_NOTE = GROUP_NOTE;
+  function paintGroup(b) {
+    var btn = $("dgroup"), note = $("dgroupnote"), txt = GROUP_NOTE[b.group] || "";
+    btn.innerHTML = ""; btn.appendChild(document.createTextNode(b.group));
+    if (txt) { var q = document.createElement("span"); q.className = "grpq"; q.setAttribute("aria-hidden", "true"); q.textContent = "?"; btn.appendChild(q); }
+    btn.disabled = !txt; btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", txt ? b.group + " group. What does it mean?" : b.group + " group");
+    note.hidden = true; note.textContent = txt;
+  }
+  $("dgroup").addEventListener("click", function () {
+    var note = $("dgroupnote"); if (!note.textContent) return;
+    note.hidden = !note.hidden; $("dgroup").setAttribute("aria-expanded", note.hidden ? "false" : "true");
+  });
   function fill(b) {
     zReset(true);
     $("dart").innerHTML = DogArt.svg(dressed(b), { id: "big-" + b.id });
     $("dname").textContent = b.name; $("dorigin").textContent = "📍 " + b.origin;
     $("dtags").innerHTML = b.traits.map(function (t) { return "<span>" + t + "</span>"; }).join("");
-    $("dgroup").textContent = b.group; $("dsize").textContent = cap(b.size);
+    paintGroup(b); $("dsize").textContent = cap(b.size);
     paintFav($("dfav"), b); meet(b); paintPets(b); paintSnack(b); $("dtreatlive").textContent = ""; paintBath(b); $("dbathlive").textContent = ""; paintNap(b); $("dnaplive").textContent = ""; paintFetch(b); $("dfetchlive").textContent = ""; paintTrick(b); $("dtricklive").textContent = ""; paintDress(b); paintNick(b); paintFriend(b); $("dresslive").textContent = ""; $("dart").classList.remove("petted", "dressing", "munch", "bathing", "napping", "fetching", "trick-sit", "trick-paw", "trick-spin", "trick-jump", "trick-roll");
     $("dweight").textContent = b.weight; $("dlife").textContent = b.life; $("dfact").textContent = b.fact; paintCousins(b); if (typeof stopRead === "function") stopRead(); $("dreadlive").textContent = "";
     if (location.hash !== "#" + b.id) history.replaceState(null, "", qs() + "#" + b.id);
