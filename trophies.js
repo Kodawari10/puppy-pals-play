@@ -55,6 +55,7 @@
     var n = unlocked().length, el = $("trophyn");
     el.textContent = n + "/" + BADGES.length;
     $("trophybtn").setAttribute("aria-label", "Trophy shelf, " + n + " of " + BADGES.length + " earned");
+    var bar = $("tbar"); if (bar) bar.setAttribute("aria-valuemax", String(BADGES.length));
   }
   // wait politely for any other toast to finish so the trophy message isn't swallowed
   var queue = [], showing = false;
@@ -89,6 +90,7 @@
     var st = status(), n = st.filter(function (s) { return s.done; }).length, grid = $("tgrid");
     $("tcount").textContent = n === BADGES.length ? "👑 Every trophy earned! You're the best pup pal." : n + " of " + BADGES.length + " trophies earned";
     $("tfill").style.width = (n / BADGES.length * 100) + "%";
+    $("tbar").setAttribute("aria-valuemax", String(BADGES.length));
     $("tbar").setAttribute("aria-valuenow", n);
     grid.innerHTML = "";
     st.forEach(function (s) {

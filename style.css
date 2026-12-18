@@ -63,6 +63,15 @@ svg.dog .tail{transform-box:view-box}
 dialog{border:0;border-radius:28px;padding:0;max-width:min(760px,94vw);width:100%;color:var(--ink);box-shadow:0 30px 80px #4a343455;overflow:hidden}
 dialog::backdrop{background:#4a343466;backdrop-filter:blur(3px)}
 dialog[open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+/* The card is taller than a laptop window. The browser caps the dialog, and overflow:hidden
+   on dialog clipped Prev/Next, the bow colours and the care buttons with no way to scroll. */
+#dlg[open]{overflow-y:auto;overscroll-behavior:contain}
+/* Keep the × on screen while the card scrolls. It stays out of the grid flow on phones. */
+@media (min-width:621px){
+  #dlg[open]>.close{position:sticky;top:10px;z-index:6;grid-column:2;grid-row:1;justify-self:end;align-self:start;margin:10px 14px 0 0}
+  #dlg[open]>.dart{grid-column:1;grid-row:1}
+  #dlg[open]>.dbody{grid-column:2;grid-row:1}
+}
 .dart{background:linear-gradient(160deg,var(--pinkbg),#fff6e6);padding:22px 22px 14px;display:flex;flex-direction:column;justify-content:center;gap:8px}
 .zoom{position:relative;width:100%;aspect-ratio:1;overflow:hidden;border-radius:20px;touch-action:none;cursor:zoom-in;outline:0;user-select:none;-webkit-user-select:none}
 .zoom:focus-visible{box-shadow:0 0 0 3px var(--pink)}

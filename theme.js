@@ -29,6 +29,7 @@
   if (btn) btn.onclick = toggle;
   document.addEventListener("keydown", function (e) {
     if (e.key !== "t" && e.key !== "T") return;
+    if (e.defaultPrevented) return; // a pup card or a spelling game already used this T
     var t = e.target, tag = t && t.tagName;
     if (e.ctrlKey || e.metaKey || e.altKey || tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
     toggle();
