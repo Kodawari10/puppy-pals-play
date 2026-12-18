@@ -1181,3 +1181,38 @@ html[data-theme=night] .grpq{background:#4b3a74;color:#ffd6e7;box-shadow:none}
 @keyframes smeat{to{transform:scale(.2) translateY(-30px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.smbone,.smeat .smbone,.smpup.smhop svg{animation:none}}
 @media (max-width:380px){.smbone{width:40px;height:40px;line-height:40px;font-size:1.45rem}.smgrp{gap:3px}.smpup{flex-basis:64px;width:64px;height:64px}}
+/* 📍 Where's the Pup? */
+.wherebtn{background:linear-gradient(135deg,#e8f7ff,#bfe6ff 45%,#ffe0ef);color:#2f5a7a;box-shadow:0 6px 0 #86c2e8,0 10px 20px #bfe6ff44}
+.wherebtn:hover,.wherebtn:focus-visible{transform:translateY(-2px) rotate(1deg);box-shadow:0 8px 0 #86c2e8,0 0 0 4px #bfe6ff55}
+.wherebtn:active{box-shadow:0 3px 0 #86c2e8}
+.wpprog{font-size:1.1rem;letter-spacing:3px;margin:2px 0 4px}
+.wpq{margin:0 0 6px;font-weight:900;font-size:1.2rem;color:#2f5a7a;overflow-wrap:anywhere}
+.wpstage{position:relative;width:min(330px,100%);aspect-ratio:3/2;margin:0 auto;border-radius:22px;overflow:hidden;background:linear-gradient(#e6f6ff 0 72%,#c8efc0 72%);border:3px solid #bfe6ff;box-sizing:border-box}
+.wpback,.wpfront{position:absolute;inset:0}
+.wpback{z-index:1}.wpfront{z-index:3}
+.wpback svg,.wpfront svg{width:100%;height:100%;display:block}
+.wppup{position:absolute;aspect-ratio:1;animation:wpin .45s cubic-bezier(.3,1.6,.6,1) both}
+.wppup svg{width:100%;height:100%;display:block}
+.wpfound .wppup{animation:wphop .45s ease 3}
+.wpstage.wpdone{display:flex;align-items:center;justify-content:center;aspect-ratio:auto;min-height:90px}
+.wpstars{margin:0;font-size:2rem;letter-spacing:2px}
+.wpsent{min-height:1.4em;margin:8px 0 0;font-size:1.25rem;font-weight:900;color:#7a3550;overflow-wrap:anywhere}
+.wpnote{min-height:2.6em;margin:4px 4px 8px;font-weight:700}
+.wpnote.wpoops{color:#b4486e}
+.wpnote.wpyay{color:#2f7a52}
+.wpopts{display:flex;flex-direction:column;align-items:center;gap:8px}
+.wpopt{position:relative;font:inherit;font-weight:900;font-size:1.25rem;width:min(280px,100%);min-height:52px;border:3px solid #bfe6ff;border-radius:18px;background:#fff;color:#2f5a7a;cursor:pointer;touch-action:manipulation}
+.wpkey{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:.75rem;color:#86a9c2}
+.wpopt:hover:not(:disabled),.wpopt:focus-visible{outline:0;border-color:#5fb0e6;box-shadow:0 0 0 3px #bfe6ff99;transform:translateY(-2px)}
+.wpopt:disabled{cursor:default;opacity:.55}
+.wpopt.wpno{text-decoration:line-through;background:#f1f4f6}
+.wpopt.wpyes{background:#c9f2c0;border-color:#7ed9a0;opacity:1}
+[data-theme="night"] .wpstage{background:linear-gradient(#2c2c50 0 72%,#2f4a3a 72%);border-color:#4a6a8a}
+[data-theme="night"] .wpq{color:#bfe6ff}
+[data-theme="night"] .wpsent{color:#ffc4d6}
+[data-theme="night"] .wpopt{background:#2c2440;color:#d6eeff;border-color:#4a6a8a}
+[data-theme="night"] .wpnote.wpoops{color:#ff9fbf}
+@keyframes wpin{from{transform:scale(.3);opacity:0}}
+@keyframes wphop{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.wppup,.wpfound .wppup{animation:none}}
+@media (max-width:380px){.wpopt{min-height:48px;font-size:1.1rem}.wpq{font-size:1.05rem}}
