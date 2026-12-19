@@ -42,6 +42,7 @@
     { id: "feelings", icon: "💛", name: "Kind heart", how: "Get 7 stars in Pup Feelings", goal: 7, btn: "feelbtn", have: function () { return best("puppyPals.feelings", 8); } },
     { id: "spot", icon: "👀", name: "Eagle eyes", how: "Get 7 stars in Spot the Change", goal: 7, btn: "spotbtn", have: function () { return best("puppyPals.spot", 8); } },
     { id: "sums", icon: "➕", name: "Bone adder", how: "Get 5 stars in Bone Sums", goal: 5, btn: "sumsbtn", have: function () { return best("puppyPals.sums", 6); } },
+    { id: "where", icon: "📍", name: "Word wizard", how: "Get 5 stars in Where's the Pup?", goal: 5, btn: "wherebtn", have: function () { return best("puppyPals.where", 6); } },
     { id: "vet", icon: "🩺", name: "Kind vet", how: "Help 10 pups at Pup Vet", goal: 10, btn: "vetbtn",
       have: function () { var n = Math.floor(Number(obj("puppyPals.vet").helped)); return n > 0 ? Math.min(999, n) : 0; } }
   ];
