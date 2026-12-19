@@ -1216,3 +1216,42 @@ html[data-theme=night] .grpq{background:#4b3a74;color:#ffd6e7;box-shadow:none}
 @keyframes wphop{50%{transform:translateY(-8px)}}
 @media (prefers-reduced-motion:reduce){.wppup,.wpfound .wppup{animation:none}}
 @media (max-width:380px){.wpopt{min-height:48px;font-size:1.1rem}.wpq{font-size:1.05rem}}
+
+/* 🔄 Pup Opposites */
+.oppbtn{background:linear-gradient(135deg,#fff4d6,#ffd9a8 45%,#d9ecff);color:#7a4a22;box-shadow:0 6px 0 #e8b878,0 10px 20px #ffd9a844}
+.oppbtn:hover,.oppbtn:focus-visible{transform:translateY(-2px) rotate(-1deg);box-shadow:0 8px 0 #e8b878,0 0 0 4px #ffd9a855}
+.oppbtn:active{box-shadow:0 3px 0 #e8b878}
+.opprog{font-size:1.1rem;letter-spacing:3px;margin:2px 0 4px}
+.opq{margin:0 0 8px;font-weight:900;font-size:1.25rem;color:#7a4a22;overflow-wrap:anywhere}
+.opq b{color:#d9668f;font-size:1.4rem}
+.opcards{display:flex;gap:10px;justify-content:center}
+.opcard{position:relative;flex:1 1 0;max-width:170px;aspect-ratio:3/4;border:3px solid #ffd9a8;border-radius:20px;background:linear-gradient(#eaf6ff 0 70%,#c8efc0 70%);cursor:pointer;overflow:hidden;padding:0;touch-action:manipulation;font:inherit}
+.opcard:hover:not(:disabled),.opcard:focus-visible{outline:0;border-color:#e8a050;box-shadow:0 0 0 3px #ffd9a899;transform:translateY(-2px)}
+.opcard:disabled{cursor:default}
+.opkey{position:absolute;left:8px;top:6px;font-size:.75rem;color:#b08a60;z-index:3}
+.opart{position:absolute;left:50%;bottom:10%;width:62%;aspect-ratio:1;transform:translateX(-50%);transition:transform .3s}
+.opart svg{width:100%;height:100%;display:block}
+.opbadge{position:absolute;right:8px;top:6px;font-size:1.7rem;z-index:3}
+.opword{position:absolute;left:0;right:0;bottom:4px;font-weight:900;font-size:1.1rem;color:#7a3550;z-index:3}
+.opbig .opart{width:88%;bottom:6%}
+.opsmall .opart{width:34%}
+.opasleep{background:linear-gradient(#2c2c50 0 70%,#2f4a3a 70%)}.opasleep .opart{transform:translateX(-50%) rotate(-8deg);filter:brightness(.8)}
+.opasleep .opword{color:#ffc4d6}
+.opsad .opart{filter:saturate(.5)}
+.opup .opart{bottom:52%;animation:ophop 1s ease-in-out infinite alternate}
+.opdown .opart{bottom:4%}
+.ophot{background:linear-gradient(#ffe0b0 0 70%,#f3d39b 70%)}
+.opcold{background:linear-gradient(#e0f4ff 0 70%,#ffffff 70%)}.opcold .opart{filter:hue-rotate(10deg) brightness(1.05)}
+.opwet{background:linear-gradient(#bfe6ff 0 70%,#8ccbf0 70%)}
+.opfast .opart{animation:opzoom .5s ease-in-out infinite alternate}
+.opslow .opart{animation:opzoom 3s ease-in-out infinite alternate}
+.opcard.opno{opacity:.55}
+.opcard.opyes{border-color:#7ed9a0;box-shadow:0 0 0 4px #c9f2c0}
+.opnote{min-height:2.6em;margin:8px 4px;font-weight:700}
+.opnote.opoops{color:#b4486e}.opnote.opyay{color:#2f7a52}
+.opstars{margin:0;font-size:2rem;letter-spacing:2px;min-height:0}
+[data-theme="night"] .opq{color:#ffd9a8}
+[data-theme="night"] .opnote.opoops{color:#ff9fbf}
+@keyframes ophop{to{transform:translateX(-50%) translateY(-8px)}}
+@keyframes opzoom{from{transform:translateX(-60%)}to{transform:translateX(-40%)}}
+@media (prefers-reduced-motion:reduce){.opup .opart,.opfast .opart,.opslow .opart{animation:none}}
