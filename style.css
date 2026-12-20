@@ -1256,3 +1256,24 @@ html[data-theme=night] .grpq{background:#4b3a74;color:#ffd6e7;box-shadow:none}
 @keyframes opzoom{from{transform:translateX(-60%)}to{transform:translateX(-40%)}}
 @media (prefers-reduced-motion:reduce){.opup .opart,.opfast .opart,.opslow .opart{animation:none}}
 button,a,summary,[role=button],.card,.chip{-webkit-tap-highlight-color:transparent}
+
+.colbtn{background:linear-gradient(135deg,#ffd6e0,#fff2a8 35%,#c8f0c8 65%,#cfe0ff);color:#5a3a7a;box-shadow:0 6px 0 #c9a8e0,0 10px 20px #cfe0ff55}
+.colbtn:hover,.colbtn:focus-visible{transform:translateY(-2px) rotate(1deg);box-shadow:0 8px 0 #c9a8e0,0 0 0 4px #cfe0ff88}
+.colbtn:active{box-shadow:0 3px 0 #c9a8e0}
+.colprog{font-size:1.1rem;letter-spacing:3px;margin:2px 0 4px}
+.colq{font-size:1.25rem;margin:4px 0}
+.colpup{width:120px;height:120px;margin:0 auto}
+.colpup svg{width:100%;height:100%}
+.colballs{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.colball{position:relative;width:96px;min-height:110px;border:3px solid #f3d6e6;border-radius:22px;background:#fffaf5;cursor:pointer;padding:8px 6px 22px;transition:transform .15s}
+.colball svg{width:70px;height:70px;display:block;margin:0 auto}
+.colball:hover:not(:disabled),.colball:focus-visible{transform:translateY(-3px) scale(1.04);border-color:#ff9cc8}
+.colkey{position:absolute;top:4px;left:8px;font-size:.75rem;color:#a08}
+.colword{position:absolute;bottom:4px;left:0;right:0;font-weight:700;font-size:.9rem;color:#5a3a7a}
+.colyes{border-color:#5cc46a;background:#ecffee;animation:colbounce .5s}
+.colno{opacity:.55;border-color:#ccc}
+.colnote{min-height:2.6em;margin:6px 0}
+.colnote.colyay{color:#2f8a3c;font-weight:700}.colnote.coloops{color:#b3541e}
+.colstars{font-size:1.4rem;margin:2px 0}
+@keyframes colbounce{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+@media (max-width:380px){.colball{width:84px}.colball svg{width:58px;height:58px}}
