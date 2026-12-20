@@ -1255,3 +1255,4 @@ html[data-theme=night] .grpq{background:#4b3a74;color:#ffd6e7;box-shadow:none}
 @keyframes ophop{to{transform:translateX(-50%) translateY(-8px)}}
 @keyframes opzoom{from{transform:translateX(-60%)}to{transform:translateX(-40%)}}
 @media (prefers-reduced-motion:reduce){.opup .opart,.opfast .opart,.opslow .opart{animation:none}}
+button,a,summary,[role=button],.card,.chip{-webkit-tap-highlight-color:transparent}
