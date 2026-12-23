@@ -1310,3 +1310,24 @@ button,a,summary,[role=button],.card,.chip{-webkit-tap-highlight-color:transpare
 .shopt.shlit .shsil{filter:none;opacity:1}
 .shopt .colword{font-size:.75rem;line-height:1.1}
 @media (max-width:380px){.shopt{width:86px}.shsil{width:62px;height:62px}}
+
+.bakebtn{background:linear-gradient(135deg,#ffd6e8,#fff 50%,#ffe9c7);color:#7a3550;box-shadow:0 6px 0 #e3a0bd,0 10px 20px #f0b0cc55}
+.bakebtn:hover,.bakebtn:focus-visible{transform:translateY(-2px) rotate(1deg);box-shadow:0 8px 0 #e3a0bd,0 0 0 4px #ffc0dd88}
+.bakebtn:active{box-shadow:0 3px 0 #e3a0bd}
+.bkshop{display:flex;justify-content:center;align-items:center;gap:12px}
+.bkpup{width:96px;height:96px}.bkpup svg{width:100%;height:100%}
+.bkpup.bkwig{animation:bkwig .25s ease-in-out 6 alternate}
+@keyframes bkwig{from{transform:rotate(-8deg)}to{transform:rotate(8deg) translateY(-4px)}}
+.bkcard{position:relative;background:#fff8fb;border:3px dashed #f3a6c8;border-radius:18px;padding:14px 6px 2px;width:104px}
+.bkcard svg{width:88px;height:88px;display:block;margin:0 auto}
+.bkmy{margin:8px auto 4px;border-style:solid;border-color:#ffd59a;background:#fffaf0}
+.bklab{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#ff8fbf;color:#fff;border-radius:10px;padding:0 8px;font-size:.72rem;font-weight:700}
+.bkmy .bklab{background:#e9a640}
+.bkrow{display:flex;justify-content:center;gap:8px;margin:6px auto;padding:4px;border-radius:16px;border:3px solid transparent;transition:border-color .3s,background .3s}
+.bkrow.bkwrong{border-color:#ff9f5a;background:#fff1e3;animation:shake .4s 2}
+.bkc{min-width:56px;min-height:52px;border:3px solid #eee0ea;border-radius:16px;background:#fff;font-size:1.35rem;cursor:pointer;padding:2px 6px}
+.bkc[aria-pressed="true"]{border-color:#ff6fae;background:#ffe6f2;transform:scale(1.06)}
+.bkdot{display:inline-block;width:30px;height:30px;border-radius:50%;border:2px solid #0002;vertical-align:middle}
+@media (max-width:380px){.bkc{min-width:48px;font-size:1.15rem}}
+html[data-theme=night] .bkcard,html[data-theme=night] .bkc{background:#2d2840;border-color:#5a4f78}
+
