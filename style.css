@@ -1331,3 +1331,27 @@ button,a,summary,[role=button],.card,.chip{-webkit-tap-highlight-color:transpare
 @media (max-width:380px){.bkc{min-width:48px;font-size:1.15rem}}
 html[data-theme=night] .bkcard,html[data-theme=night] .bkc{background:#2d2840;border-color:#5a4f78}
 
+
+/* 🌀 Pup Maze */
+.mzgrid{display:grid;grid-template-columns:repeat(var(--mzc,4),1fr);width:min(100%,calc(var(--mzc,4) * 58px),calc(88vw / var(--mzc,4) * var(--mzc,4)));max-width:min(360px,calc(62vh * var(--mzc,4) / var(--mzr,4)));margin:6px auto;border:4px solid #c98a4b;border-radius:14px;background:#fff6e6;touch-action:none;outline:0;overflow:hidden}
+.mzgrid:focus-visible{box-shadow:0 0 0 3px #ff8fbf}
+.mzc{position:relative;aspect-ratio:1;border:0;padding:0;background:#fff6e6;cursor:pointer;box-sizing:border-box;font-size:1.4rem;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+.mzc.wu{border-top:3px solid #c98a4b}.mzc.wd{border-bottom:3px solid #c98a4b}.mzc.wl{border-left:3px solid #c98a4b}.mzc.wr{border-right:3px solid #c98a4b}
+.mzc.mztrail{background:#ffe3ef}
+.mzpup{display:block;width:92%;height:92%;transition:transform .15s}.mzpup svg{width:100%;height:100%;display:block}
+.mzgoal{animation:mzbob 1s ease-in-out infinite alternate;display:inline-block}
+.mzc.mzhint{background:#fff3a6;box-shadow:inset 0 0 0 4px #ffc93c;animation:mzglow .6s ease-in-out infinite alternate}
+.mzc.mzbump .mzpup{animation:mzbump .3s}
+.mzc.mzwin{background:#e3ffd9}
+.mzc.mzwin .mzpup{animation:mzdance .3s ease-in-out 6 alternate}
+.mzc.mzwin::after{content:"✨";position:absolute;top:-2px;right:0;font-size:.9rem;animation:mzbob .4s infinite alternate}
+.mzhb{background:linear-gradient(135deg,#ffe28a,#ffc93c);box-shadow:0 4px 0 #d9a51f;color:#5a3d00}
+@keyframes mzbob{from{transform:translateY(0) scale(1)}to{transform:translateY(-3px) scale(1.12)}}
+@keyframes mzglow{from{filter:brightness(1)}to{filter:brightness(1.08)}}
+@keyframes mzbump{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@keyframes mzdance{from{transform:rotate(-12deg) translateY(0)}to{transform:rotate(12deg) translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.mzgoal,.mzc.mzhint,.mzc.mzwin .mzpup{animation:none}}
+html[data-theme=night] .mzgrid{background:#2d2840;border-color:#8a6a45}
+html[data-theme=night] .mzc{background:#2d2840}
+html[data-theme=night] .mzc.mztrail{background:#45355a}
+html[data-theme=night] .mzc.mzhint{background:#6b5a1e}
