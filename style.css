@@ -1355,3 +1355,40 @@ html[data-theme=night] .mzgrid{background:#2d2840;border-color:#8a6a45}
 html[data-theme=night] .mzc{background:#2d2840}
 html[data-theme=night] .mzc.mztrail{background:#45355a}
 html[data-theme=night] .mzc.mzhint{background:#6b5a1e}
+/* 🗓️ Pup's Day: first / next / last sequencing */
+.pdhead{display:flex;align-items:center;justify-content:center;gap:8px}
+.pdpup{display:inline-block;width:64px;height:64px;flex:0 0 64px}.pdpup svg{width:100%;height:100%;display:block}
+.pdhead .colq{margin:0;text-align:left}
+.pdslots{display:flex;justify-content:center;gap:6px;margin:6px 0}
+.pdslot{flex:1 1 0;min-width:0;max-width:110px;min-height:118px;border:3px dashed #f3a6c8;border-radius:16px;background:#fff7fb;display:flex;flex-direction:column;align-items:center;padding:4px 2px;cursor:pointer;box-sizing:border-box;transition:background .15s}
+.pdslot:focus-visible{outline:none;box-shadow:0 0 0 3px #ff8fbf}
+.pdslot.full{border-style:solid;border-color:#ffc1da}
+.pdslot.over{background:#fff3a6;border-color:#ffc93c}
+.pdlab{font-weight:700;font-size:.85rem;color:#b5477e;background:#ffe3ef;border-radius:10px;padding:1px 8px;margin-bottom:3px}
+.pdempty{font-size:1.8rem;color:#e7a9c6;margin:auto}
+.pdtray{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:104px;margin:8px 0 2px;padding:6px;border-radius:16px;background:#fff6e6}
+.pdtraydone{align-self:center;color:#b08a5a;font-weight:600}
+.pdcard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:84px;min-height:92px;border:3px solid #ffd1e3;border-radius:14px;background:#fff;cursor:grab;padding:3px 2px;font:inherit;color:inherit;box-shadow:0 3px 0 #f3b6cf;touch-action:none;user-select:none;-webkit-user-select:none;box-sizing:border-box}
+.pdcard:focus-visible{outline:none;box-shadow:0 0 0 3px #ff8fbf,0 3px 0 #f3b6cf}
+.pdcard.sel{border-color:#ff8fbf;background:#ffe9f3;transform:translateY(-3px) scale(1.04)}
+.pdcard.dragging{opacity:.4}
+.pdcard.placed{width:100%;min-height:80px;border-color:#c9ecc0;box-shadow:0 3px 0 #a9d89c;cursor:pointer;touch-action:manipulation}
+.pdemoji{font-size:2rem;line-height:1.1}
+.pdpupart{display:block;width:44px;height:44px}.pdpupart svg{width:100%;height:100%;display:block}
+.pdpupart.muddy{filter:sepia(.7) saturate(.6) brightness(.85)}
+.pdtxt{font-size:.78rem;font-weight:700;line-height:1.1;text-align:center}
+.pdghost{position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-50%) scale(1.06);opacity:.92;box-shadow:0 6px 14px rgba(0,0,0,.18)}
+.pdslot.pdwrong{animation:pdwiggle .35s 3;border-color:#ff9a6b;background:#fff0e6}
+.pdslot.pdhint{border-color:#ffc93c;background:#fff3a6;box-shadow:0 0 0 3px #ffe28a}
+.pdslots.pdwin .pdslot{background:#e9ffe0;border-color:#9fdc8c}
+.pdslots.pdwin .pdcard{animation:pddance .3s ease-in-out 4 alternate}
+@keyframes pdwiggle{25%{transform:translateX(-4px) rotate(-2deg)}75%{transform:translateX(4px) rotate(2deg)}}
+@keyframes pddance{from{transform:rotate(-6deg)}to{transform:rotate(6deg) translateY(-3px)}}
+@media (max-width:380px){.pdcard{width:74px}.pdslot{min-height:108px}.pdemoji{font-size:1.7rem}}
+@media (prefers-reduced-motion:reduce){.pdslot.pdwrong,.pdslots.pdwin .pdcard{animation:none}}
+html[data-theme=night] .pdslot{background:#2d2840;border-color:#8a5a78}
+html[data-theme=night] .pdtray{background:#2a2638}
+html[data-theme=night] .pdcard{background:#36304a;border-color:#6a5578;color:#f3e9f7}
+html[data-theme=night] .pdcard.sel{background:#4a3550}
+html[data-theme=night] .pdlab{background:#4a3550;color:#ffc1da}
+html[data-theme=night] .pdslot.pdhint,html[data-theme=night] .pdslot.over{background:#6b5a1e}
